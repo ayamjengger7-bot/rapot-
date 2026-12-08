@@ -1,0 +1,8 @@
+{
+  "name": "Remix Aplikasi Pengolahan Nilai Rapor Otomatis",
+  "description": "Aplikasi pengolahan nilai rapor otomatis berbasis peringkat dengan generator nilai realistis, dongkrak nilai minimum, leger keseluruhan, dan ekspor Excel.\nhttps://www.instagram.com/reel/DgerYPsyS9P/?jplx\u003dMXg5eXAwcDB4ZmU5ZQ\u003d\u003d\nDan buatkan tampilan yang sederhana dan lengkap mudah di operasikan ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

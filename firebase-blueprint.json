@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated teacher using cross-device cloud sync.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Teacher display name",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "GradebookWorkspace": {
+      "title": "GradebookWorkspace",
+      "description": "Complete multi-group gradebook workspace synced natively across a teacher's devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "number",
+          "description": "Schema version integer"
+        },
+        "activeGroupId": {
+          "type": "string",
+          "description": "Currently selected class group ID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeTabId": {
+          "type": "string",
+          "description": "Currently selected subject tab or leger",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Active school name summary",
+          "maxLength": 160
+        },
+        "teacherName": {
+          "type": "string",
+          "description": "Active teacher name summary",
+          "maxLength": 160
+        },
+        "identity": {
+          "type": "object",
+          "description": "Active class identity metadata"
+        },
+        "students": {
+          "type": "array",
+          "description": "Student roster for active group (max 150)"
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Subjects, columns, scores, locks, and generator settings (max 30)"
+        },
+        "overallTargetRanks": {
+          "type": "object",
+          "description": "Target ranks for overall ledger"
+        },
+        "groups": {
+          "type": "array",
+          "description": "Saved class groups / rombel snapshots (max 30)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last sync"
+        }
+      },
+      "required": [
+        "ownerId",
+        "version",
+        "activeGroupId",
+        "activeTabId",
+        "schoolName",
+        "teacherName",
+        "identity",
+        "students",
+        "subjects",
+        "overallTargetRanks",
+        "groups",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document per authenticated teacher"
+    },
+    "/users/{userId}/gradebooks/{gradebookId}": {
+      "schema": { "$ref": "#/entities/GradebookWorkspace" },
+      "description": "Synced gradebook workspace documents owned by the user"
+    }
+  }
+}
